@@ -17,9 +17,11 @@ namespace StarterAssets
 		public bool analogMovement;
 		public bool lookFromTouch;
 
-        [Header("Mouse Cursor Settings")]
+		[Header("Mouse Cursor Settings")]
 		public bool cursorLocked = true;
 		public bool cursorInputForLook = true;
+
+		public bool MovementAllowed { get; set; } = true;
 
 #if ENABLE_INPUT_SYSTEM
 		public void OnMove(InputValue value)
@@ -29,7 +31,7 @@ namespace StarterAssets
 
 		public void OnLook(InputValue value)
 		{
-			if(cursorInputForLook)
+			if (cursorInputForLook)
 			{
 				lookFromTouch = false;
 				LookInput(value.Get<Vector2>());
@@ -50,8 +52,8 @@ namespace StarterAssets
 
 		public void MoveInput(Vector2 newMoveDirection)
 		{
-			move = newMoveDirection;
-		} 
+			move = MovementAllowed ? newMoveDirection : Vector2.zero;
+		}
 
 		public void LookInput(Vector2 newLookDirection)
 		{
@@ -60,14 +62,14 @@ namespace StarterAssets
 
 		public void JumpInput(bool newJumpState)
 		{
-			jump = newJumpState;
+			jump = MovementAllowed ? newJumpState : false;
 		}
 
 		public void SprintInput(bool newSprintState)
 		{
-			sprint = newSprintState;
+			sprint = MovementAllowed ? newSprintState : false;
 		}
-		
+
 		private void OnApplicationFocus(bool hasFocus)
 		{
 			SetCursorState(cursorLocked);
@@ -78,5 +80,5 @@ namespace StarterAssets
 			Cursor.lockState = newState ? CursorLockMode.Locked : CursorLockMode.None;
 		}
 	}
-	
+
 }
