@@ -4,13 +4,11 @@ public class AnimationInjection : MonoBehaviour
 {
     [SerializeField] private AnimationClip _clip;
 
-    private void Start()
+    private void OnTriggerEnter(Collider collider)
     {
-        Invoke(nameof(Inject), 2f);
-    }
-
-    private void Inject()
-    {
-        FindAnyObjectByType<RandomIdle>().InjectInteractionAnimation(_clip);
+        if (collider.TryGetComponent(out IInteractor interactor))
+        {
+            interactor.InjectInteractionAnimation(_clip);
+        }
     }
 }

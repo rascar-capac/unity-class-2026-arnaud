@@ -6,7 +6,7 @@ using UnityEngine.Animations;
 using UnityEngine.Playables;
 
 [RequireComponent(typeof(Animator))]
-public class RandomIdle : MonoBehaviour
+public class RandomIdle : MonoBehaviour, IInteractor
 {
     [SerializeField] private RuntimeAnimatorController _animatorController;
     [SerializeField] private List<AnimationClip> _idleEventList;
@@ -207,7 +207,6 @@ public class RandomIdle : MonoBehaviour
         _transitionCoroutine = null;
     }
 
-    //TODO: interface
     public void InjectInteractionAnimation(AnimationClip clip, float? transitionTime = null)
     {
         AddAnimation(clip, INTERACTION_INPUT_INDEX);
